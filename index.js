@@ -63,9 +63,9 @@ function PinoColada() {
     var statusCode = res ? res.statusCode : obj.statusCode;
     var responseTime = obj.responseTime || obj.elapsed;
     var method = req ? req.method : obj.method;
-    var contentLength = res ? res.headers["content-length"] : null;
+    var contentLength = res && res.headers ? res.headers["content-length"] : null;
     var reqHeaders = req ? req.headers : null;
-    var resHeaders = req ? res.headers : null;
+    var resHeaders = res && res.headers ? res.headers : null;
     var url = req ? req.url : obj.url;
 
     if (method != null) {
